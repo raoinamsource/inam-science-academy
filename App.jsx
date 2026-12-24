@@ -32,8 +32,8 @@ const CONFIG = {
 // ---------------------------------------------------------------------------
 // Firebase Initialization (Strict Environment Globals)
 // ---------------------------------------------------------------------------
-const firebaseConfig = typeof (window as any).__firebase_config !== 'undefined'
-  ? JSON.parse((window as any).__firebase_config)
+const firebaseConfig = typeof window !== 'undefined' && typeof window.__firebase_config !== 'undefined'
+  ? JSON.parse(window.__firebase_config)
   : { apiKey: "demo-key", authDomain: "demo.firebaseapp.com", projectId: "demo-project" };
 
 const appId = typeof (window as any).__app_id !== 'undefined'
@@ -626,7 +626,7 @@ export default function App() {
     }
     const initAuth = async () => {
       try {
-        const token = (window as any).__initial_auth_token;
+       const token = window.__initial_auth_token;
         if (typeof token !== 'undefined' && token) {
           await signInWithCustomToken(auth, token);
         } else {
