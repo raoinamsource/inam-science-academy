@@ -36,11 +36,11 @@ const firebaseConfig = typeof window !== 'undefined' && typeof window.__firebase
   ? JSON.parse(window.__firebase_config)
   : { apiKey: "demo-key", authDomain: "demo.firebaseapp.com", projectId: "demo-project" };
 
-const appId = typeof (window as any).__app_id !== 'undefined'
-  ? (window as any).__app_id
+const appId = typeof window !== 'undefined' && typeof window.__app_id !== 'undefined'
+  ? window.__app_id
   : 'inam-science-academy';
 
-let app: any, auth: any, db: any;
+let app, auth, db;
 try {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
@@ -52,12 +52,7 @@ try {
 // ---------------------------------------------------------------------------
 // Types & Interfaces
 // ---------------------------------------------------------------------------
-type Lang = 'en' | 'ur';
-type Role = 'student' | 'parent' | 'admin';
-type PageId =
-  | 'home' | 'about' | 'courses' | 'live' | 'lectures' | 'materials'
-  | 'tests' | 'admission' | 'fees' | 'blog' | 'contact'
-  | 'student-dashboard' | 'parent-dashboard' | 'admin-dashboard';
+ 
 
 interface Course {
   id: string;
