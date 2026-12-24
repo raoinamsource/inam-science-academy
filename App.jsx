@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import {
-  getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, User as FirebaseUser
+  getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, User
 } from 'firebase/auth';
 import {
   getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
@@ -480,7 +480,7 @@ export default function App() {
 
   // Admin Tab & New Announcement/Course
   const [adminTab, setAdminTab] = useState<'overview' | 'admissions' | 'courses' | 'announcements' | 'messages' | 'integrations'>('overview');
-  const [newAnnouncement, setNewAnnouncement] = useState({ title: '', body: '', audience: 'All' as 'All' | 'Students' | 'Parents' });
+  const [newAnnouncement, setNewAnnouncement] = useState({ title: '', body: '', audience: 'All' | 'Students' | 'Parents' });
 
   const t = UI_TEXT[lang];
   const isRtl = lang === 'ur';
@@ -626,7 +626,7 @@ export default function App() {
   // -------------------------------------------------------------------------
   // Form Submit Handlers
   // -------------------------------------------------------------------------
-  const handleAdmissionSubmit = async (e: React.FormEvent) => {
+  const handleAdmissionSubmit = async (e:  ) => {
     e.preventDefault();
     if (!admissionForm.studentName || !admissionForm.phone) {
       showToast('Please enter student name and contact number.', 'error');
@@ -649,7 +649,7 @@ export default function App() {
     showToast('Admission application submitted successfully!');
   };
 
-  const handleContactSubmit = async (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: ) => {
     e.preventDefault();
     if (!contactForm.name || !contactForm.message) {
       showToast('Please fill in your name and message.', 'error');
@@ -680,7 +680,7 @@ export default function App() {
     showToast(`Application marked as ${status}`);
   };
 
-  const addAnnouncement = async (e: React.FormEvent) => {
+  const addAnnouncement = async (e:  ) => {
     e.preventDefault();
     if (!newAnnouncement.title || !newAnnouncement.body) return;
     const item: Announcement = {
@@ -1827,7 +1827,7 @@ export default function App() {
                     <label className="block text-xs font-semibold text-slate-700 mb-1">Tuition Preference</label>
                     <select
                       value={admissionForm.tuitionType}
-                      onChange={(e) => setAdmissionForm({ ...admissionForm, tuitionType: e.target.value as any })}
+                      onChange={(e) => setAdmissionForm({ ...admissionForm, tuitionType: e.target.value   })}
                       className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
                     >
                       <option value="Online Group">Online Group Classes</option>
